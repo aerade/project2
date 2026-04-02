@@ -1,0 +1,511 @@
+/* ═══ PLATFORM PAGE — dark style matching landing ═══ */
+
+/* ─── BG GRID PATTERN ─── */
+.bg-grid-pattern {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-grid-pattern svg {
+  width: 100%;
+  height: 100%;
+  mask-image: radial-gradient(ellipse 110% 110% at 50% 45%, rgba(0,0,0,1) 20%, rgba(0,0,0,0.4) 70%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 110% 110% at 50% 45%, rgba(0,0,0,1) 20%, rgba(0,0,0,0.4) 70%, transparent 100%);
+}
+
+.platform {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: transparent;
+  color: #e8e8f0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── HEADER ─── */
+.platform-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background: rgba(8, 8, 14, 0.7);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.platform-header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.platform-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-back-landing {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.5);
+  padding: 7px 14px;
+  font-size: 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-back-landing:hover {
+  color: #89b4fa;
+  border-color: #89b4fa;
+  transform: none;
+}
+
+.platform-logo {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  font-family: monospace;
+}
+
+.platform-user {
+  position: relative;
+}
+
+.platform-avatar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.platform-avatar-wrap:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.22);
+  transform: none;
+}
+
+.platform-user-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+  white-space: nowrap;
+}
+
+/* ─── MAIN ─── */
+.platform-main {
+  flex: 1;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  width: 100%;
+}
+
+.create-section {
+  margin-bottom: 52px;
+}
+
+.create-section h2,
+.rooms-section h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  color: #fff;
+}
+
+.create-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.create-form input,
+.create-form select {
+  flex: 1;
+  min-width: 150px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  height: 44px;
+}
+.create-form input:focus,
+.create-form select:focus {
+  border-color: rgba(137,180,250,0.5);
+}
+.create-form input::placeholder {
+  color: rgba(255,255,255,0.2);
+}
+.create-form select {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.4)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+.create-form select option {
+  background: #0e0e16;
+  color: #fff;
+}
+
+.create-form button[type="submit"] {
+  padding: 0 28px;
+  font-size: 14px;
+  height: 44px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ─── VISIBILITY TOGGLE ─── */
+.visibility-toggle {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+  flex-shrink: 0;
+  height: 44px;
+}
+
+.visibility-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid transparent;
+  color: rgba(255,255,255,0.55);
+  width: 36px;
+  height: 34px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.18s;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.visibility-btn:hover {
+  color: rgba(255,255,255,0.8);
+  background: rgba(255,255,255,0.06);
+  transform: none;
+}
+
+.visibility-btn.active {
+  background: rgba(137,180,250,0.14);
+  color: #89b4fa;
+  border-color: rgba(137,180,250,0.3);
+}
+
+/* ─── BUTTONS ─── */
+.btn-primary {
+  background: linear-gradient(135deg, #89b4fa, #cba6f7);
+  color: #0a0a12;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 24px rgba(137,180,250,0.3);
+}
+
+.empty {
+  color: rgba(255,255,255,0.35);
+  text-align: center;
+  padding: 48px;
+  background: rgba(255,255,255,0.02);
+  border-radius: 16px;
+  border: 1px dashed rgba(255,255,255,0.08);
+  font-size: 15px;
+}
+
+/* ─── ROOMS GRID ─── */
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+/* ─── ROOM CARD (redesigned) ─── */
+.room-card {
+  position: relative;
+  background: rgba(6, 6, 12, 0.92);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.room-card:hover {
+  border-color: rgba(255,255,255,0.14);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+
+.room-card-accent {
+  height: 3px;
+  width: 100%;
+  opacity: 0.8;
+}
+
+.room-card-inner {
+  padding: 16px 18px 14px;
+}
+
+.room-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  gap: 8px;
+}
+
+.room-card-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.room-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.lang-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid;
+  letter-spacing: 0.2px;
+  /* color/bg set inline from LANG_COLORS */
+}
+
+.btn-delete-room {
+  background: rgba(243, 139, 168, 0.1);
+  border: 1px solid rgba(243, 139, 168, 0.2);
+  color: #f38ba8;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.btn-delete-room:hover {
+  background: rgba(243, 139, 168, 0.2);
+  border-color: #f38ba8;
+  transform: none;
+}
+
+.room-card-participants {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.room-card-dot-row {
+  display: flex;
+}
+
+.room-participant-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  margin-left: -6px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+  flex-shrink: 0;
+}
+
+.room-participant-dot:first-child {
+  margin-left: 0;
+}
+
+.room-participant-more {
+  background: rgba(255,255,255,0.1);
+  font-size: 9px;
+  color: rgba(255,255,255,0.6);
+}
+
+.room-card-count {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  font-weight: 500;
+}
+
+.room-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.room-card-id {
+  font-size: 11px;
+  color: rgba(255,255,255,0.2);
+  font-family: monospace;
+}
+
+.room-card-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.room-card-status.active {
+  color: #a6e3a1;
+}
+
+.room-card-status.empty {
+  color: rgba(255,255,255,0.3);
+}
+
+.room-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.room-card-status.active .room-status-dot {
+  background: #22c55e;
+  box-shadow: 0 0 5px #22c55e;
+}
+
+.room-card-status.empty .room-status-dot {
+  background: rgba(255,255,255,0.2);
+}
+
+/* ═══ RESPONSIVE DESIGN ═══ */
+@media (max-width: 1024px) {
+  .platform-main {
+    padding: 32px 20px;
+  }
+  
+  .rooms-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .platform-header {
+    padding: 12px 20px;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .platform-header-left,
+  .platform-header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .platform-main {
+    padding: 24px 16px;
+  }
+  
+  .create-form {
+    flex-direction: column;
+  }
+  
+  .create-form input,
+  .create-form select,
+  .create-form button[type="submit"] {
+    width: 100%;
+  }
+  
+  .visibility-toggle {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .rooms-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .platform-header {
+    padding: 10px 16px;
+  }
+  
+  .platform-logo {
+    font-size: 16px;
+  }
+  
+  .platform-avatar-wrap {
+    padding: 3px 10px 3px 3px;
+  }
+  
+  .platform-user-name {
+    font-size: 12px;
+  }
+  
+  .btn-back-landing {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+  
+  .create-section h2,
+  .rooms-section h2 {
+    font-size: 18px;
+  }
+  
+  .room-card-inner {
+    padding: 14px 16px 12px;
+  }
+  
+  .room-card-name {
+    font-size: 14px;
+  }
+}

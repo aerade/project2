@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+websockets
+pydantic
+python-dotenv
+httpx
+sqlalchemy
+aiosqlite
+anthropic
